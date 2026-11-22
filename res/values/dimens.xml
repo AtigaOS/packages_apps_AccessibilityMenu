@@ -22,4 +22,8 @@
   <dimen name="large_label_text_size">18sp</dimen>
   <dimen name="label_text_size">14sp</dimen>
 
+  <!-- dimens for the floating bubble that toggles the a11y menu. -->
+  <dimen name="a11ymenu_bubble_size">48dp</dimen>
+  <dimen name="a11ymenu_bubble_margin">8dp</dimen>
+
 </resources>

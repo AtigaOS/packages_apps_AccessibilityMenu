@@ -48,6 +48,7 @@ import androidx.preference.PreferenceManager;
 
 import com.android.systemui.accessibility.accessibilitymenu.model.A11yMenuShortcut.ShortcutId;
 import com.android.systemui.accessibility.accessibilitymenu.utils.BrightnessUtils;
+import com.android.systemui.accessibility.accessibilitymenu.view.A11yMenuBubble;
 import com.android.systemui.accessibility.accessibilitymenu.view.A11yMenuOverlayLayout;
 
 import java.util.List;
@@ -81,6 +82,7 @@ public class AccessibilityMenuService extends AccessibilityService
     public static final long BUTTON_CLICK_TIMEOUT = 200;
 
     private A11yMenuOverlayLayout mA11yMenuLayout;
+    private A11yMenuBubble mA11yMenuBubble;
     private SharedPreferences mPrefs;
 
     private static boolean sInitialized = false;
@@ -158,6 +160,9 @@ public class AccessibilityMenuService extends AccessibilityService
             // Otherwise, the menu page would reset on a UI update.
             int cachedPageIndex = mA11yMenuLayout.getPageIndex();
             mA11yMenuLayout.configureLayout(cachedPageIndex);
+            if (mA11yMenuBubble != null) {
+                mA11yMenuBubble.onConfigurationChanged();
+            }
         }
     };
 
@@ -197,6 +202,12 @@ public class AccessibilityMenuService extends AccessibilityService
 
     @Override
     protected void onServiceConnected() {
+        // Add the bubble first so that the (larger) menu overlay is layered above it.
+        if (mA11yMenuBubble == null) {
+            mA11yMenuBubble = new A11yMenuBubble(this);
+        }
+        mA11yMenuBubble.show();
+
         mA11yMenuLayout = new A11yMenuOverlayLayout(this);
 
         IntentFilter hideMenuFilter = new IntentFilter();
@@ -390,6 +401,10 @@ public class AccessibilityMenuService extends AccessibilityService
             mPrefs.unregisterOnSharedPreferenceChangeListener(mSharedPreferenceChangeListener);
             sInitialized = false;
         }
+        if (mA11yMenuBubble != null) {
+            mA11yMenuBubble.hide();
+            mA11yMenuBubble = null;
+        }
         if (mA11yMenuLayout != null) {
             mA11yMenuLayout.clearLayout();
             mA11yMenuLayout = null;
@@ -415,7 +430,8 @@ public class AccessibilityMenuService extends AccessibilityService
         return false;
     }
 
-    private void toggleVisibility() {
+    /** Toggles the a11y menu visibility. Called from the accessibility button and the bubble. */
+    public void toggleVisibility() {
         boolean locked = mKeyguardManager != null && mKeyguardManager.isKeyguardLocked();
         if (!locked) {
             if (SystemClock.uptimeMillis() - mLastTimeTouchedOutside
