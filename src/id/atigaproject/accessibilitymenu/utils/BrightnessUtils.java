@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.utils;
+package id.atigaproject.accessibilitymenu.utils;
 
 import android.util.MathUtils;
 

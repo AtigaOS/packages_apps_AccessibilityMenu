@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.view;
+package id.atigaproject.accessibilitymenu.view;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -31,8 +31,8 @@ import android.widget.ImageView;
 
 import androidx.preference.PreferenceManager;
 
-import com.android.systemui.accessibility.accessibilitymenu.AccessibilityMenuService;
-import com.android.systemui.accessibility.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.AccessibilityMenuService;
+import id.atigaproject.accessibilitymenu.R;
 
 /**
  * A small, draggable floating bubble that toggles the Accessibility Menu overlay.

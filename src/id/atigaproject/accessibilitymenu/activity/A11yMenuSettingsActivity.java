@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.activity;
+package id.atigaproject.accessibilitymenu.activity;
 
 import android.content.Context;
 import android.content.Intent;
@@ -30,7 +30,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 
-import com.android.systemui.accessibility.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.R;
 
 /**
  * Settings activity for AccessibilityMenu.

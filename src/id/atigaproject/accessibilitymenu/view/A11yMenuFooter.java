@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.view;
+package id.atigaproject.accessibilitymenu.view;
 
 import static android.view.View.LAYOUT_DIRECTION_LTR;
 
@@ -30,7 +30,7 @@ import android.widget.ImageButton;
 
 import androidx.annotation.Nullable;
 
-import com.android.systemui.accessibility.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.R;
 
 /**
  * This class is for Accessibility menu footer layout. Handles switching between a11y menu pages.

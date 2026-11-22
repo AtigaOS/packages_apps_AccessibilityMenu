@@ -19,5 +19,5 @@
     android:canRequestFilterKeyEvents="true"
     android:summary="@string/accessibility_menu_summary"
     android:intro="@string/accessibility_menu_intro"
-    android:settingsActivity="com.android.systemui.accessibility.accessibilitymenu.activity.A11yMenuSettingsActivity"
+    android:settingsActivity="id.atigaproject.accessibilitymenu.activity.A11yMenuSettingsActivity"
 />

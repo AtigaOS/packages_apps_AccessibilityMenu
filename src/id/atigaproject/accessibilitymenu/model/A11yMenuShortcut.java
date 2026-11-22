@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.systemui.accessibility.accessibilitymenu.model;
+package id.atigaproject.accessibilitymenu.model;
 
 import android.util.Log;
 
-import com.android.systemui.accessibility.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.R;
 
 import java.util.HashMap;
 import java.util.Map;

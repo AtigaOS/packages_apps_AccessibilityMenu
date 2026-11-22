@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu;
+package id.atigaproject.accessibilitymenu;
 
 import android.Manifest;
 import android.accessibilityservice.AccessibilityButtonController;
@@ -47,10 +47,10 @@ import android.view.accessibility.AccessibilityEvent;
 
 import androidx.preference.PreferenceManager;
 
-import com.android.systemui.accessibility.accessibilitymenu.model.A11yMenuShortcut.ShortcutId;
-import com.android.systemui.accessibility.accessibilitymenu.utils.BrightnessUtils;
-import com.android.systemui.accessibility.accessibilitymenu.view.A11yMenuBubble;
-import com.android.systemui.accessibility.accessibilitymenu.view.A11yMenuOverlayLayout;
+import id.atigaproject.accessibilitymenu.model.A11yMenuShortcut.ShortcutId;
+import id.atigaproject.accessibilitymenu.utils.BrightnessUtils;
+import id.atigaproject.accessibilitymenu.view.A11yMenuBubble;
+import id.atigaproject.accessibilitymenu.view.A11yMenuOverlayLayout;
 
 import java.util.List;
 

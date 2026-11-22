@@ -14,7 +14,7 @@
      limitations under the License.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.systemui.accessibility.accessibilitymenu">
+    package="id.atigaproject.accessibilitymenu">
 
     <uses-permission android:name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
     <uses-permission android:name="android.permission.MANAGE_USERS"/>
@@ -26,7 +26,7 @@
         android:restoreAnyVersion="true"
         android:label="@string/accessibility_menu_service_name">
         <service
-            android:name="com.android.systemui.accessibility.accessibilitymenu.AccessibilityMenuService"
+            android:name="id.atigaproject.accessibilitymenu.AccessibilityMenuService"
             android:exported="false"
             android:label="@string/accessibility_menu_service_name"
             android:icon="@drawable/ic_logo_app"
@@ -41,7 +41,7 @@
 
         <!-- Accessibility Menu Settings -->
         <activity
-            android:name="com.android.systemui.accessibility.accessibilitymenu.activity.A11yMenuSettingsActivity"
+            android:name="id.atigaproject.accessibilitymenu.activity.A11yMenuSettingsActivity"
             android:exported="true"
             android:label="@string/accessibility_menu_settings_name"
             android:launchMode="singleTop"

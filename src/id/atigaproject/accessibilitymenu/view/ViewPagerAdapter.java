@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.view;
+package id.atigaproject.accessibilitymenu.view;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,9 +23,9 @@ import android.widget.GridView;
 
 import com.android.internal.widget.PagerAdapter;
 
-import com.android.systemui.accessibility.accessibilitymenu.AccessibilityMenuService;
-import com.android.systemui.accessibility.accessibilitymenu.R;
-import com.android.systemui.accessibility.accessibilitymenu.model.A11yMenuShortcut;
+import id.atigaproject.accessibilitymenu.AccessibilityMenuService;
+import id.atigaproject.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.model.A11yMenuShortcut;
 
 import java.util.List;
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.systemui.accessibility.accessibilitymenu.view;
+package id.atigaproject.accessibilitymenu.view;
 
 import android.content.Context;
 import android.content.res.Configuration;
@@ -29,11 +29,11 @@ import android.widget.GridView;
 
 import com.android.internal.widget.ViewPager;
 
-import com.android.systemui.accessibility.accessibilitymenu.AccessibilityMenuService;
-import com.android.systemui.accessibility.accessibilitymenu.R;
-import com.android.systemui.accessibility.accessibilitymenu.activity.A11yMenuSettingsActivity.A11yMenuPreferenceFragment;
-import com.android.systemui.accessibility.accessibilitymenu.model.A11yMenuShortcut;
-import com.android.systemui.accessibility.accessibilitymenu.view.A11yMenuFooter.A11yMenuFooterCallBack;
+import id.atigaproject.accessibilitymenu.AccessibilityMenuService;
+import id.atigaproject.accessibilitymenu.R;
+import id.atigaproject.accessibilitymenu.activity.A11yMenuSettingsActivity.A11yMenuPreferenceFragment;
+import id.atigaproject.accessibilitymenu.model.A11yMenuShortcut;
+import id.atigaproject.accessibilitymenu.view.A11yMenuFooter.A11yMenuFooterCallBack;
 
 import java.util.ArrayList;
 import java.util.List;
