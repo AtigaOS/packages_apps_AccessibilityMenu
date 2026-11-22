@@ -139,6 +139,9 @@ public class AccessibilityMenuService extends AccessibilityService
         }
     };
 
+    // Update layout.
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+
     /**
      * Update a11y menu layout when large button setting is changed.
      */
@@ -151,8 +154,6 @@ public class AccessibilityMenuService extends AccessibilityService
                 }
             };
 
-    // Update layout.
-    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mOnConfigChangedRunnable = new Runnable() {
         @Override
         public void run() {
