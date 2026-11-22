@@ -5,6 +5,8 @@
 
   <string name="pref_large_buttons">pref_large_buttons</string>
 
+  <string name="pref_trigger">pref_trigger</string>
+
   <!-- key for Help&feedback settings [CHAR_LIMIT=NONE] -->
   <string name="pref_help">pref_help</string>
 

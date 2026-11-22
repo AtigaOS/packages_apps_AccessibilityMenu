@@ -19,6 +19,7 @@ package com.android.systemui.accessibility.accessibilitymenu;
 import android.Manifest;
 import android.accessibilityservice.AccessibilityButtonController;
 import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -66,6 +67,10 @@ public class AccessibilityMenuService extends AccessibilityService
     public static final String INTENT_GLOBAL_ACTION = ".global_action";
     public static final String INTENT_GLOBAL_ACTION_EXTRA = "GLOBAL_ACTION";
     public static final String INTENT_OPEN_BLOCKED = "OPEN_BLOCKED";
+
+    /** Trigger values stored in the {@code pref_trigger} setting. */
+    public static final String TRIGGER_BUBBLE = "bubble";
+    public static final String TRIGGER_NAVBAR = "navbar";
 
     private static final String TAG = "A11yMenuService";
     private static final long BUFFER_MILLISECONDS_TO_PREVENT_UPDATE_FAILURE = 100L;
@@ -139,10 +144,10 @@ public class AccessibilityMenuService extends AccessibilityService
      */
     private final OnSharedPreferenceChangeListener mSharedPreferenceChangeListener =
             (SharedPreferences prefs, String key) -> {
-                {
-                    if (key.equals(getString(R.string.pref_large_buttons))) {
-                        mA11yMenuLayout.configureLayout();
-                    }
+                if (key.equals(getString(R.string.pref_large_buttons))) {
+                    mA11yMenuLayout.configureLayout();
+                } else if (key.equals(getString(R.string.pref_trigger))) {
+                    mHandler.post(this::updateTrigger);
                 }
             };
 
@@ -202,11 +207,8 @@ public class AccessibilityMenuService extends AccessibilityService
 
     @Override
     protected void onServiceConnected() {
-        // Add the bubble first so that the (larger) menu overlay is layered above it.
-        if (mA11yMenuBubble == null) {
-            mA11yMenuBubble = new A11yMenuBubble(this);
-        }
-        mA11yMenuBubble.show();
+        // Apply the trigger first so that the (larger) menu overlay is layered above the bubble.
+        updateTrigger();
 
         mA11yMenuLayout = new A11yMenuOverlayLayout(this);
 
@@ -428,6 +430,50 @@ public class AccessibilityMenuService extends AccessibilityService
             }
         }
         return false;
+    }
+
+    /**
+     * Returns the trigger selected in the Accessibility Menu settings. Falls back to the floating
+     * bubble when the preference has not been written yet.
+     */
+    private String getTrigger() {
+        if (mPrefs == null) {
+            mPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        }
+        return mPrefs.getString(getString(R.string.pref_trigger), TRIGGER_BUBBLE);
+    }
+
+    /**
+     * Applies the selected trigger: shows or hides the floating bubble and requests or releases the
+     * accessibility button in the navigation bar.
+     */
+    private void updateTrigger() {
+        final String trigger = getTrigger();
+        final boolean showBubble = TRIGGER_BUBBLE.equals(trigger);
+        final boolean showNavBarButton = TRIGGER_NAVBAR.equals(trigger);
+
+        final AccessibilityServiceInfo info = getServiceInfo();
+        if (info != null) {
+            final int requestButton =
+                    AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON;
+            final boolean requested = (info.flags & requestButton) != 0;
+            if (showNavBarButton && !requested) {
+                info.flags |= requestButton;
+                setServiceInfo(info);
+            } else if (!showNavBarButton && requested) {
+                info.flags &= ~requestButton;
+                setServiceInfo(info);
+            }
+        }
+
+        if (showBubble) {
+            if (mA11yMenuBubble == null) {
+                mA11yMenuBubble = new A11yMenuBubble(this);
+            }
+            mA11yMenuBubble.show();
+        } else if (mA11yMenuBubble != null) {
+            mA11yMenuBubble.hide();
+        }
     }
 
     /** Toggles the a11y menu visibility. Called from the accessibility button and the bubble. */

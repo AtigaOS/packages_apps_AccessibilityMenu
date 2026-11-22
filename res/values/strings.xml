@@ -60,4 +60,7 @@
   <!-- The percentage of the music volume, and double "%" is required to represent the symbol "%" -->
   <string name="music_volume_percentage_label">Music volume <xliff:g id="percentage">%1$s</xliff:g> %%</string>
 
+  <!-- String defining the title of the setting that chooses how the menu is triggered -->
+  <string name="accessibility_menu_trigger_title">Menu trigger</string>
+
 </resources>
