@@ -17,7 +17,6 @@
     package="id.atigaproject.accessibilitymenu">
 
     <uses-permission android:name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
-    <uses-permission android:name="android.permission.MANAGE_USERS"/>
     <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
 
     <application
