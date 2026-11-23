@@ -26,7 +26,6 @@ import static java.lang.Math.max;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.annotation.SuppressLint;
 import android.app.StatusBarManager;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -34,7 +33,6 @@ import android.graphics.PixelFormat;
 import android.hardware.display.DisplayManager;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.UserHandle;
 import android.os.UserManager;
 import android.util.DisplayMetrics;
 import android.view.Display;
@@ -213,25 +211,20 @@ public class A11yMenuOverlayLayout {
         return shortcutList;
     }
 
-    @SuppressLint("MissingPermission")
     private boolean isShortcutRestricted(int shortcutId) {
         final UserManager userManager = mService.getSystemService(UserManager.class);
         if (userManager == null) {
             return false;
         }
-        final int userId = UserHandle.myUserId();
-        final UserHandle userHandle = UserHandle.of(userId);
         if (shortcutId == A11yMenuShortcut.ShortcutId.ID_BRIGHTNESS_DOWN_VALUE.ordinal()
                 || shortcutId == A11yMenuShortcut.ShortcutId.ID_BRIGHTNESS_UP_VALUE.ordinal()) {
-            if (userManager.hasUserRestriction(DISALLOW_CONFIG_BRIGHTNESS)
-                    || userManager.hasBaseUserRestriction(DISALLOW_CONFIG_BRIGHTNESS, userHandle)) {
+            if (userManager.hasUserRestriction(DISALLOW_CONFIG_BRIGHTNESS)) {
                 return true;
             }
         }
         if (shortcutId == A11yMenuShortcut.ShortcutId.ID_VOLUME_DOWN_VALUE.ordinal()
                 || shortcutId == A11yMenuShortcut.ShortcutId.ID_VOLUME_UP_VALUE.ordinal()) {
-            if (userManager.hasUserRestriction(DISALLOW_ADJUST_VOLUME)
-                    || userManager.hasBaseUserRestriction(DISALLOW_ADJUST_VOLUME, userHandle)) {
+            if (userManager.hasUserRestriction(DISALLOW_ADJUST_VOLUME)) {
                 return true;
             }
         }
